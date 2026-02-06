@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FortiSecure Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ FortiSecure <span class="subtitle">DDoS Mitigation System</span></h1>
+            <div class="status-indicator" id="systemStatus">System Online</div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Stats Cards -->
+            <div class="card stat-card">
+                <h3>Total Requests</h3>
+                <p id="totalRequests">0</p>
+            </div>
+            <div class="card stat-card alert">
+                <h3>Attacks Detected</h3>
+                <p id="totalAttacks">0</p>
+            </div>
+            <div class="card stat-card">
+                <h3>Blocked IPs</h3>
+                <p id="blockedCount">0</p>
+            </div>
+
+            <!-- Main Chart -->
+            <div class="card chart-container">
+                <h3>Live Traffic Volume</h3>
+                <canvas id="trafficChart"></canvas>
+            </div>
+
+            <!-- Alerts Feed -->
+            <div class="card feed-container">
+                <h3>Recent Alerts</h3>
+                <ul id="alertsList" class="log-list">
+                    <!-- Alerts will be injected here -->
+                </ul>
+            </div>
+
+            <!-- Blocked IPs -->
+            <div class="card list-container">
+                <h3>Active Blocks / Mitigation</h3>
+                <table id="blockedTable">
+                    <thead>
+                        <tr>
+                            <th>IP Address</th>
+                            <th>Reason</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Blocked IPs here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

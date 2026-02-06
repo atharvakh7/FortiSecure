@@ -1,0 +1,124 @@
+:root {
+    --bg-dark: #1a1a2e;
+    --bg-card: #16213e;
+    --text-primary: #e94560;
+    --text-secondary: #0f3460;
+    --text-light: #eeeeee;
+    --accent: #533483;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--text-secondary);
+    padding-bottom: 15px;
+}
+
+h1 {
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.subtitle {
+    font-size: 0.6em;
+    color: #888;
+    font-weight: normal;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--bg-card);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-card h3 {
+    margin-top: 0;
+    color: #bbb;
+}
+
+.stat-card p {
+    font-size: 2.5em;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.stat-card.alert p {
+    color: var(--text-primary);
+}
+
+.chart-container {
+    grid-column: span 2;
+}
+
+.log-list {
+    list-style: none;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.log-item {
+    padding: 10px;
+    border-bottom: 1px solid #333;
+    font-size: 0.9em;
+}
+
+.log-item.critical {
+    border-left: 4px solid red;
+    background: rgba(255, 0, 0, 0.1);
+}
+
+.log-item .time {
+    color: #888;
+    font-size: 0.8em;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+}
+
+button.unblock-btn {
+    background: #444;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button.unblock-btn:hover {
+    background: var(--text-primary);
+}
